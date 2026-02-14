@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sudu Manika ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    max-width: 420px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.glow-name {
+    font-size: 30px;
+    font-weight: bold;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ff4e8a;
+    }
+    to {
+        text-shadow: 0 0 20px #fff, 0 0 40px #ff1493;
+    }
+}
+
+button {
+    margin-top: 20px;
+    background: white;
+    color: #ff4e8a;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e8a;
+    color: white;
+}
+
+.floating {
+    position: absolute;
+    animation: float 6s linear infinite;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <div class="glow-name">Sudu Manika 💖</div>
+    <p>You are my happiness, my peace, and my forever love.</p>
+    <button onclick="startSurprise()">Click for a Surprise 💌</button>
+    <p id="message" style="margin-top:20px;"></p>
+</div>
+
+<!-- Online Romantic Instrumental (No download needed) -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_6e7f3d79e4.mp3?filename=romantic-background-ambient-110997.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const herName = "Sudu Manika";
+const music = document.getElementById("bgMusic");
+
+function startSurprise() {
+    music.play();
+    document.getElementById("message").innerHTML =
+        "I love you, " + herName + " ❤️ More than yesterday, less than tomorrow, forever and always.";
+
+    for(let i = 0; i < 20; i++) {
+        createFloating();
+    }
+}
+
+function createFloating() {
+    const item = document.createElement("div");
+    item.classList.add("floating");
+    const elements = ["❤️", "💖", "Sudu Manika ❤️"];
+    item.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 6000);
+}
+</script>
+
+</body>
+</html>
